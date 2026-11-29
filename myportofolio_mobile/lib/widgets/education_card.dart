@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/screens/education_form.dart';
+import 'package:myportofolio_mobile/screens/education_list_screen.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
+import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 
 class EducationCard extends StatelessWidget {
   final ItemHomepage item;
@@ -14,21 +16,35 @@ class EducationCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(content: Text("You pressed the ${item.name} button!")),
-            );
+        onTap: () async {
+          if (item.name == 'Add Education') {
+            final allowed = await ensureLoggedIn(context);
+            if (!allowed || !context.mounted) return;
 
-          if (item.name == "Add Education") {
             Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (context) => const EducationFormPage(),
               ),
             );
+            return;
           }
+
+          if (item.name == 'View Education') {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const EducationListScreen(),
+              ),
+            );
+            return;
+          }
+
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(content: Text('You pressed the ${item.name} button!')),
+            );
         },
         child: Container(
           padding: const EdgeInsets.all(8),
