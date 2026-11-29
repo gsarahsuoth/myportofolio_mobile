@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/screens/education_form.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
+import 'package:myportofolio_mobile/screens/education_list_screen.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/login_screen.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
@@ -32,7 +34,7 @@ class LeftDrawer extends StatelessWidget {
                 ),
                 SizedBox(height: 10),
                 Text(
-                  'Explore personal experience and experiences!',
+                  'Explore your education and experiences!',
                   style: TextStyle(fontSize: 15, color: Colors.white),
                 ),
               ],
@@ -50,15 +52,31 @@ class LeftDrawer extends StatelessWidget {
           ),
           ListTile(
             leading: const Icon(Icons.school_outlined),
+            title: const Text('View Education'),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const EducationListScreen()),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.add_circle_outline),
             title: const Text('Add Education'),
-            onTap: () {
+            onTap: () async {
+              final allowed = await ensureLoggedIn(context);
+              if (!allowed || !context.mounted) return;
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const EducationFormPage(),
-                ),
+                MaterialPageRoute(builder: (_) => const EducationFormPage()),
               );
             },
+          ),
+          ListTile(
+            leading: const Icon(Icons.work_outline),
+            title: const Text('View Experience'),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ExperienceListScreen()),
+            ),
           ),
           ListTile(
             leading: const Icon(Icons.add_circle_outline),
