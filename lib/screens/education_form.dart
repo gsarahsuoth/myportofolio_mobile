@@ -55,7 +55,9 @@ class _EducationFormPageState extends State<EducationFormPage> {
   );
 
   void _showError(int statusCode) {
-    if (!mounted) return;
+    if (!mounted) {
+      return;
+    }
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
@@ -64,7 +66,9 @@ class _EducationFormPageState extends State<EducationFormPage> {
   }
 
   Future<void> _showSuccess(Education education) async {
-    if (!mounted) return;
+    if (!mounted) {
+      return;
+    }
     await showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -92,13 +96,19 @@ class _EducationFormPageState extends State<EducationFormPage> {
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
     final authState = context.read<AuthState>();
     final apiClient = context.read<ApiClient>();
     var allowed = await ensureLoggedIn(context);
-    if (!mounted || !allowed) return;
+    if (!mounted || !allowed) {
+      return;
+    }
     var token = authState.token;
-    if (token == null) return;
+    if (token == null) {
+      return;
+    }
 
     final education = Education(
       institution: _institution.trim(),
@@ -112,21 +122,29 @@ class _EducationFormPageState extends State<EducationFormPage> {
       await apiClient.createEducation(education, token: token);
       await _showSuccess(education);
     } on ApiException catch (error) {
-      if (!mounted) return;
+      if (!mounted) {
+        return;
+      }
       if (error.statusCode != 401) {
         _showError(error.statusCode);
       } else {
         await authState.logout();
-        if (!mounted) return;
+        if (!mounted) {
+          return;
+        }
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Session expired. Please log in again.'),
           ),
         );
         allowed = await ensureLoggedIn(context);
-        if (!mounted || !allowed) return;
+        if (!mounted || !allowed) {
+          return;
+        }
         token = authState.token;
-        if (token == null) return;
+        if (token == null) {
+          return;
+        }
         try {
           await apiClient.createEducation(education, token: token);
           await _showSuccess(education);
@@ -135,20 +153,26 @@ class _EducationFormPageState extends State<EducationFormPage> {
         }
       }
     } finally {
-      if (mounted) setState(() => _isSubmitting = false);
+      if (mounted) {
+        setState(() => _isSubmitting = false);
+      }
     }
   }
 
   String? _validateYear(String? value, {bool isEnd = false}) {
     final text = value?.trim() ?? '';
-    if (text.isEmpty) return isEnd ? null : 'Please enter Start Year.';
+    if (text.isEmpty) {
+      return isEnd ? null : 'Please enter Start Year.';
+    }
     final year = int.tryParse(text);
-    if (year == null)
+    if (year == null) {
       return '${isEnd ? 'End' : 'Start'} Year must be a valid number.';
+    }
     if (isEnd) {
       final start = int.tryParse(_startYear.trim());
-      if (start != null && year < start)
+      if (start != null && year < start) {
         return 'End Year cannot be earlier than Start Year.';
+      }
     }
     return null;
   }
