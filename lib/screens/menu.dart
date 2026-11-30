@@ -90,7 +90,8 @@ class MyHomePage extends StatelessWidget {
                     crossAxisCount: 3,
                     shrinkWrap: true,
                     children: items.map((ItemHomepage item) {
-                      return item.name == 'View Education' || item.name == 'Add Education'
+                      return item.name == 'View Education' ||
+                              item.name == 'Add Education'
                           ? EducationCard(item)
                           : ItemCard(item);
                     }).toList(),

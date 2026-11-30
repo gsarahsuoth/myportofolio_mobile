@@ -17,9 +17,15 @@ class EducationDetailScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(education.institution, style: Theme.of(context).textTheme.headlineSmall),
+            Text(
+              education.institution,
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
             const SizedBox(height: 8),
-            Text(education.degree, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              education.degree,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 8),
             Text(period, style: Theme.of(context).textTheme.bodyMedium),
           ],

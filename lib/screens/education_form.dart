@@ -22,10 +22,10 @@ class _EducationFormPageState extends State<EducationFormPage> {
   bool _isSubmitting = false;
 
   InputDecoration _decoration(String label, {String? hint}) => InputDecoration(
-        labelText: label,
-        hintText: hint,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(5)),
-      );
+    labelText: label,
+    hintText: hint,
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(5)),
+  );
 
   Widget _textField({
     required String label,
@@ -37,29 +37,30 @@ class _EducationFormPageState extends State<EducationFormPage> {
     bool required = false,
     String? Function(String?)? validator,
   }) => Padding(
-        padding: const EdgeInsets.all(8),
-        child: TextFormField(
-          maxLines: maxLines,
-          maxLength: maxLength,
-          keyboardType: keyboardType,
-          decoration: _decoration(label, hint: hint),
-          onChanged: onChanged,
-          validator: validator ??
-              (required
-                  ? (value) => value == null || value.trim().isEmpty
-                      ? 'Please enter $label.'
-                      : null
-                  : null),
-        ),
-      );
+    padding: const EdgeInsets.all(8),
+    child: TextFormField(
+      maxLines: maxLines,
+      maxLength: maxLength,
+      keyboardType: keyboardType,
+      decoration: _decoration(label, hint: hint),
+      onChanged: onChanged,
+      validator:
+          validator ??
+          (required
+              ? (value) => value == null || value.trim().isEmpty
+                    ? 'Please enter $label.'
+                    : null
+              : null),
+    ),
+  );
 
   void _showError(int statusCode) {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text('Failed to add education ($statusCode).'),
-      ));
+      ..showSnackBar(
+        SnackBar(content: Text('Failed to add education ($statusCode).')),
+      );
   }
 
   Future<void> _showSuccess(Education education) async {
@@ -75,7 +76,9 @@ class _EducationFormPageState extends State<EducationFormPage> {
             Text('Institution Name: ${education.institution}'),
             Text('Degree: ${education.degree}'),
             Text('Start Year: ${education.startYear}'),
-            Text('End Year: ${education.endYear.isEmpty ? 'Ongoing' : education.endYear}'),
+            Text(
+              'End Year: ${education.endYear.isEmpty ? 'Ongoing' : education.endYear}',
+            ),
           ],
         ),
         actions: [
@@ -116,7 +119,9 @@ class _EducationFormPageState extends State<EducationFormPage> {
         await authState.logout();
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Session expired. Please log in again.')),
+          const SnackBar(
+            content: Text('Session expired. Please log in again.'),
+          ),
         );
         allowed = await ensureLoggedIn(context);
         if (!mounted || !allowed) return;
@@ -138,81 +143,86 @@ class _EducationFormPageState extends State<EducationFormPage> {
     final text = value?.trim() ?? '';
     if (text.isEmpty) return isEnd ? null : 'Please enter Start Year.';
     final year = int.tryParse(text);
-    if (year == null) return '${isEnd ? 'End' : 'Start'} Year must be a valid number.';
+    if (year == null)
+      return '${isEnd ? 'End' : 'Start'} Year must be a valid number.';
     if (isEnd) {
       final start = int.tryParse(_startYear.trim());
-      if (start != null && year < start) return 'End Year cannot be earlier than Start Year.';
+      if (start != null && year < start)
+        return 'End Year cannot be earlier than Start Year.';
     }
     return null;
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-          title: const Center(child: Text('Add Education Form')),
-          backgroundColor: Colors.indigo,
-          foregroundColor: Colors.white,
-        ),
-        drawer: const LeftDrawer(),
-        body: Form(
-          key: _formKey,
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _textField(
-                  label: 'Institution Name',
-                  onChanged: (value) => _institution = value,
-                  hint: 'Universitas Indonesia',
-                  maxLength: 255,
-                  required: true,
-                ),
-                _textField(
-                  label: 'Degree',
-                  onChanged: (value) => _degree = value,
-                  hint: 'Bachelor of Computer Science',
-                  maxLines: 3,
-                  required: true,
-                ),
-                _textField(
-                  label: 'Start Year',
-                  onChanged: (value) => _startYear = value,
-                  hint: '2025',
-                  keyboardType: TextInputType.number,
-                  validator: _validateYear,
-                ),
-                _textField(
-                  label: 'End Year',
-                  onChanged: (value) => _endYear = value,
-                  hint: "2029 (Leave blank if ongoing)",
-                  keyboardType: TextInputType.number,
-                  validator: (value) => _validateYear(value, isEnd: true),
-                ),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: ElevatedButton(
-                      style: ButtonStyle(
-                        backgroundColor: WidgetStateProperty.all(Colors.indigo),
-                      ),
-                      onPressed: _isSubmitting ? null : _submit,
-                      child: _isSubmitting
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : const Text('Save', style: TextStyle(color: Colors.white)),
-                    ),
-                  ),
-                ),
-              ],
+    appBar: AppBar(
+      title: const Center(child: Text('Add Education Form')),
+      backgroundColor: Colors.indigo,
+      foregroundColor: Colors.white,
+    ),
+    drawer: const LeftDrawer(),
+    body: Form(
+      key: _formKey,
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _textField(
+              label: 'Institution Name',
+              onChanged: (value) => _institution = value,
+              hint: 'Universitas Indonesia',
+              maxLength: 255,
+              required: true,
             ),
-          ),
+            _textField(
+              label: 'Degree',
+              onChanged: (value) => _degree = value,
+              hint: 'Bachelor of Computer Science',
+              maxLines: 3,
+              required: true,
+            ),
+            _textField(
+              label: 'Start Year',
+              onChanged: (value) => _startYear = value,
+              hint: '2025',
+              keyboardType: TextInputType.number,
+              validator: _validateYear,
+            ),
+            _textField(
+              label: 'End Year',
+              onChanged: (value) => _endYear = value,
+              hint: "2029 (Leave blank if ongoing)",
+              keyboardType: TextInputType.number,
+              validator: (value) => _validateYear(value, isEnd: true),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: ElevatedButton(
+                  style: ButtonStyle(
+                    backgroundColor: WidgetStateProperty.all(Colors.indigo),
+                  ),
+                  onPressed: _isSubmitting ? null : _submit,
+                  child: _isSubmitting
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Text(
+                          'Save',
+                          style: TextStyle(color: Colors.white),
+                        ),
+                ),
+              ),
+            ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }
